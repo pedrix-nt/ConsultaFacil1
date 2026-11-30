@@ -1,0 +1,41 @@
+classDiagrama
+    class Pessoa {
+        -String nome
+        -int idade
+        -String cpf
+        +Pessoa(String nome, int idade, String cpf)
+        +String getNome()
+        +void setNome(String nome)
+        +String exibirDados()
+    }
+
+    class Paciente {
+        -String cartaoSus
+        +Paciente(String nome, int idade, String cpf, String cartaoSus)
+        +String exibirDados()
+    }
+
+    class Medico {
+        -String especialidade
+        -String crm
+        +Medico(String nome, int idade, String cpf, String especialidade, String crm)
+        +String exibirDados()
+    }
+
+    class Atendente {
+        -String matricula
+        +Atendente(String nome, int idade, String cpf, String matricula)
+        +String exibirDados()
+    }
+
+    class SistemaConsulta {
+        -List~Pessoa~ listaPessoas
+        +SistemaConsulta()
+        +void cadastrarPessoa(Pessoa pessoa)
+        +void listarCadastrados()
+    }
+
+    Pessoa <|-- Paciente : Herança
+    Pessoa <|-- Medico : Herança
+    Pessoa <|-- Atendente : Herança
+    SistemaConsulta o-- Pessoa : Agregação 
