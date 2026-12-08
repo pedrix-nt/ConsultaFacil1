@@ -12,12 +12,15 @@ async function exibirMenu() {
   let executando = true;
 
   while (executando) {
-    console.log("\n=== MENU - CONSULTAFACIL (CRUD + DAO) ===");
-    console.log("1 - Cadastrar pessoa (Create)");
-    console.log("2 - Listar todas as pessoas (Read)");
-    console.log("3 - Buscar pessoa por nome ou matricula (Read)");
-    console.log("4 - Atualizar pessoa por ID (Update)");
-    console.log("5 - Remover pessoa por ID (Delete)");
+    console.log("\n=== MENU - CONSULTAFACIL UBS ===");
+    console.log("1 - Cadastrar pessoa (Paciente / Medico / Atendente)");
+    console.log("2 - Listar todas as pessoas");
+    console.log("3 - Buscar pessoa por nome ou matricula");
+    console.log("4 - Atualizar pessoa por ID");
+    console.log("5 - Remover pessoa por ID");
+    console.log("6 - Agendar consulta (Paciente + Medico)");
+    console.log("7 - Listar consultas agendadas");
+    console.log("8 - Cancelar consulta por ID");
     console.log("0 - Sair");
 
     const opcao = (await rl.question("Escolha uma opcao: ")).trim();
@@ -108,6 +111,55 @@ async function exibirMenu() {
           const id = Number((await rl.question("Digite o ID para remover: ")).trim());
           const ok = sistema.removerPessoa(id);
           console.log(ok ? "Registro removido!" : "ID nao encontrado.");
+          break;
+        }
+
+        case "6": {
+          const lista = sistema.Listar();
+          console.log("\n--- PESSOAS DISPONIVEIS (VEJA OS IDs) ---");
+          lista.forEach(({ id, pessoa }) => {
+            console.log(`ID ${id} -> ${pessoa.SeApresentar()}`);
+          });
+
+          const pacienteId = Number((await rl.question("\nID do Paciente: ")).trim());
+          const medicoId = Number((await rl.question("ID do Medico: ")).trim());
+          const dataConsulta = (await rl.question("Data (ex: 15/12/2026): ")).trim();
+          const horario = (await rl.question("Horario (ex: 08:30): ")).trim();
+
+          if (!dataConsulta || !horario || Number.isNaN(pacienteId) || Number.isNaN(medicoId)) {
+            console.log("Dados de agendamento invalidos.");
+            break;
+          }
+
+          const consultaId = sistema.agendarConsulta(
+            pacienteId,
+            medicoId,
+            dataConsulta,
+            horario
+          );
+          console.log(`Consulta agendada com sucesso! Codigo da consulta: ${consultaId}`);
+          break;
+        }
+
+        case "7": {
+          const consultas = sistema.listarConsultas();
+          console.log("\n--- CONSULTAS AGENDADAS NA UBS ---");
+          if (consultas.length === 0) {
+            console.log("Nenhuma consulta agendada ainda.");
+          } else {
+            consultas.forEach((c) => {
+              console.log(
+                `Consulta #${c.id} [${c.status}] | Data: ${c.data_consulta} as ${c.horario} | Paciente: ${c.paciente_nome} (SUS: ${c.cartao_sus}) | Medico: ${c.medico_nome} (${c.especialidade})`
+              );
+            });
+          }
+          break;
+        }
+
+        case "8": {
+          const id = Number((await rl.question("Digite o ID da consulta para cancelar: ")).trim());
+          const ok = sistema.cancelarConsulta(id);
+          console.log(ok ? "Consulta cancelada!" : "Consulta nao encontrada ou ja cancelada.");
           break;
         }
 
