@@ -2,21 +2,25 @@ import { conectarBanco } from "./database/conexao.js";
 import { PacienteDAO } from "./dao/PacienteDAO.js";
 import { MedicoDAO } from "./dao/MedicoDAO.js";
 import { AtendenteDAO } from "./dao/AtendenteDAO.js";
+import { ConsultaDAO } from "./dao/ConsultaDAO.js";
 import { Paciente } from "./Paciente.js";
 import { Medico } from "./Medico.js";
 import { Atendente } from "./Atendente.js";
+import { Consulta } from "./Consulta.js";
 
 export class SistemadeCadastro {
   #db;
   #pacienteDAO;
   #medicoDAO;
   #atendenteDAO;
+  #consultaDAO;
 
   constructor(db = conectarBanco()) {
     this.#db = db;
     this.#pacienteDAO = new PacienteDAO(this.#db);
     this.#medicoDAO = new MedicoDAO(this.#db);
     this.#atendenteDAO = new AtendenteDAO(this.#db);
+    this.#consultaDAO = new ConsultaDAO(this.#db);
   }
 
   cadastrarPessoa(pessoa) {
@@ -106,5 +110,18 @@ export class SistemadeCadastro {
       console.error("Falha ao remover registro:", erro.message);
       throw erro;
     }
+  }
+
+  agendarConsulta(pacienteId, medicoId, dataConsulta, horario) {
+    const consulta = new Consulta(pacienteId, medicoId, dataConsulta, horario);
+    return this.#consultaDAO.agendar(consulta);
+  }
+
+  listarConsultas() {
+    return this.#consultaDAO.listarTodas();
+  }
+
+  cancelarConsulta(consultaId) {
+    return this.#consultaDAO.cancelar(consultaId);
   }
 }
