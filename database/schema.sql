@@ -25,3 +25,14 @@ CREATE TABLE IF NOT EXISTS atendentes (
     setor TEXT NOT NULL,
     FOREIGN KEY (pessoa_id) REFERENCES pessoas(id) ON DELETE CASCADE
 );
+
+CREATE TABLE IF NOT EXISTS consultas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    paciente_id INTEGER NOT NULL,
+    medico_id INTEGER NOT NULL,
+    data_consulta TEXT NOT NULL,
+    horario TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'AGENDADA',
+    FOREIGN KEY (paciente_id) REFERENCES pacientes(pessoa_id) ON DELETE CASCADE,
+    FOREIGN KEY (medico_id) REFERENCES medicos(pessoa_id) ON DELETE CASCADE
+);
