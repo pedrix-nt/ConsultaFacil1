@@ -17,7 +17,7 @@ Desenvolver um sistema que facilite o processo de agendamento de consultas médi
 - Git e GitHub
 
 ### Equipe
-- Pedro — Líder
+- Pedro 
 - Amanda
 - Joseilson
 - Flávia
