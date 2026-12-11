@@ -111,8 +111,8 @@ button {
 .btn-excluir {
   background: #b91c1c;
   color: #ffffff;
-  padding: 5px 10px;
-  font-size: 0.8rem;
+  padding: 6px 12px;
+  font-size: 0.82rem;
 }
 
 .btn-excluir:hover {
@@ -124,7 +124,7 @@ button {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .cabecalho-lista input {
@@ -134,18 +134,86 @@ button {
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
 }
 
 th, td {
   text-align: left;
-  padding: 10px;
+  padding: 12px;
   border-bottom: 1px solid #cbd5e1;
+  vertical-align: top;
 }
 
 th {
   background: #0a1f44;
   color: #ffffff;
+}
+
+.linha-pessoa td {
+  border-bottom: 2px solid #94a3b8;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+
+.col-id {
+  width: 64px;
+  font-weight: 700;
+  color: #0a1f44;
+}
+
+.col-acao {
+  width: 110px;
+  text-align: right;
+}
+
+.bloco-pessoa {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tag-tipo {
+  display: inline-block;
+  width: fit-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.tag-medico {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.tag-paciente {
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #93c5fd;
+}
+
+.tag-atendente {
+  background: #f3e8ff;
+  color: #6b21a8;
+  border: 1px solid #d8b4fe;
+}
+
+.lista-dados {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.linha-dado {
+  padding: 3px 0;
+  border-bottom: 1px dashed #e2e8f0;
+  color: #1e293b;
+}
+
+.linha-dado:last-child {
+  border-bottom: none;
 }
 
 .aviso {
@@ -170,8 +238,8 @@ th {
 }
 
 .badge.agendada {
-  background: #dbeafe;
-  color: #0a1f44;
+  background: #dcfce7;
+  color: #166534;
 }
 
 .badge.cancelada {
@@ -185,5 +253,12 @@ th {
   }
   .card-largo {
     grid-column: span 1;
+  }
+  .cabecalho-lista {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .cabecalho-lista input {
+    max-width: 100%;
   }
 }
